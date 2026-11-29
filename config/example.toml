@@ -11,6 +11,8 @@ todoist_calendar = "REPLACE_ME@group.calendar.google.com"
 
 # Name or path of the Google Calendar CLI (https://github.com/openclaw/gogcli).
 # calendar_cli = "gog"
+# Or read events with any other command that prints them as JSON; see docs/calendar.md.
+# calendar_events_command = ["/path/to/events.sh", "{calendar}", "{from}", "{to}"]
 # Where task classifications from the optional LLM step are cached.
 # cache_file = "~/.cache/todoist-autoscheduler/classifications.json"
 

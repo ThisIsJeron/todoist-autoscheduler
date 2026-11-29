@@ -16,6 +16,9 @@ The token is not in the environment of the process running the command. This is 
 **`ERROR: 'gog' is not installed or not on PATH`**
 Install the calendar CLI ([installation.md](installation.md#3-install-and-sign-in-to-the-calendar-cli)). If it is installed under another name or outside `PATH`, set `calendar_cli` in the config to its name or full path. Under cron, add its directory to `PATH`.
 
+**`ERROR: ... did not print a JSON list of calendar events`**
+Your `calendar_events_command` ran but its output was not a list of events. Run the command by hand with a calendar ID and a time window and check what it prints; see [calendar.md](calendar.md#using-something-else).
+
 **`ERROR: Command failed (...): gog calendar events ...`**
 The calendar CLI ran but failed; its own message follows. Usually the account is not signed in or the sign-in expired. Run `gog auth doctor --check`, and check that `account` in the config matches the account you added.
 

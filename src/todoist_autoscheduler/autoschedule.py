@@ -34,6 +34,9 @@ TODOIST_CAL = ""
 TODOIST_API_BASE = "https://api.todoist.com/api/v1"
 TZ = ZoneInfo("UTC")
 CALENDAR_CLI = "gog"  # https://github.com/openclaw/gogcli
+# argv of a command that prints calendar events as JSON, used instead of CALENDAR_CLI for reads.
+# "{calendar}" (an ID, or "all"), "{from}", "{to}" and "{account}" are filled in.
+CALENDAR_EVENTS_COMMAND: list[str] = []
 DEFAULT_CONFIG_PATH = "~/.config/todoist-autoscheduler/config.toml"
 
 SLOT_MINUTES = 30
@@ -226,7 +229,8 @@ def load_config(path: str | os.PathLike[str] | None) -> None:
     global CACHE_FILE, WORK_START, WORK_END, WORK_WEEKDAYS, AVOID_WORK_FOR_OFFLINE_TASKS
     global LLM_ENABLED, LLM_COMMAND, LLM_MODEL, LLM_TIMEOUT_SECONDS
     global COMPLETED_ACTION, COMPLETED_LOOKBACK_DAYS, COMPLETED_LOOKAHEAD_DAYS, COMPLETED_MAX_MUTATIONS
-    global CALENDAR_CLI, START_AFTER_EVENT, ONLINE_LABELS, OFFLINE_LABELS, OFFLINE_KEYWORDS
+    global CALENDAR_CLI, CALENDAR_EVENTS_COMMAND
+    global START_AFTER_EVENT, ONLINE_LABELS, OFFLINE_LABELS, OFFLINE_KEYWORDS
 
     file = config_path(path)
     try:
@@ -248,6 +252,7 @@ def load_config(path: str | os.PathLike[str] | None) -> None:
         raise CommandError(f"Unknown timezone {data['timezone']!r} in {file}") from exc
     CACHE_FILE = data.get("cache_file", CACHE_FILE)
     CALENDAR_CLI = str(data.get("calendar_cli", CALENDAR_CLI))
+    CALENDAR_EVENTS_COMMAND = [str(arg) for arg in data.get("calendar_events_command", CALENDAR_EVENTS_COMMAND)]
 
     def lowered(values: Any) -> list[str]:
         return [str(value).lower().lstrip("@") for value in values or []]
@@ -311,6 +316,17 @@ def get_calendar_events_between(
 ) -> list[dict[str, Any]]:
     start = datetime.combine(start_date, time(0, 0), TZ).isoformat()
     end = datetime.combine(end_date_exclusive, time(0, 0), TZ).isoformat()
+    if CALENDAR_EVENTS_COMMAND:
+        fields = {"{calendar}": calendar_id or "all", "{from}": start, "{to}": end, "{account}": ACCOUNT}
+        cmd = CALENDAR_EVENTS_COMMAND
+        for placeholder, value in fields.items():
+            cmd = [arg.replace(placeholder, value) for arg in cmd]
+        data = parse_json_output(run(cmd).stdout, None)
+        events = data.get("events", data.get("items")) if isinstance(data, dict) else data
+        # An unreadable calendar must not pass for an empty one: tasks would land on meetings.
+        if not isinstance(events, list):
+            raise CommandError(f"{cmd[0]} did not print a JSON list of calendar events")
+        return events
     cmd = [CALENDAR_CLI, "calendar", "events"]
     if calendar_id:
         cmd.append(calendar_id)

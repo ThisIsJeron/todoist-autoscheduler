@@ -1,10 +1,13 @@
+from datetime import date
 import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from todoist_autoscheduler import autoschedule as s
 
@@ -76,6 +79,35 @@ command = ["model-cli", "{prompt}"]
         s.load_config(Path(__file__).parent.parent / "config" / "example.toml")
         self.assertEqual(s.COMPLETED_ACTION, "keep")
         self.assertFalse(s.llm_enabled())
+
+
+class CalendarCommandTests(unittest.TestCase):
+    def read(self, stdout, calendar_id=None):
+        seen = []
+
+        def fake_run(cmd, **kwargs):
+            seen.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout, "")
+
+        command = ["events.sh", "{calendar}", "{from}", "{to}", "--as={account}"]
+        with patch.object(s, "CALENDAR_EVENTS_COMMAND", command), patch.object(s, "ACCOUNT", "user@example.com"), \
+             patch.object(s, "TZ", ZoneInfo("UTC")), patch.object(s, "run", side_effect=fake_run):
+            return s.get_calendar_events_between(calendar_id, date(2030, 1, 6), date(2030, 1, 7)), seen[0]
+
+    def test_custom_calendar_command_gets_the_window_and_may_print_events_items_or_a_list(self):
+        event = {"summary": "Standup"}
+        for stdout in ['{"events": [%s]}', '{"items": [%s]}', "[%s]"]:
+            with self.subTest(stdout=stdout):
+                events, cmd = self.read(stdout % json.dumps(event))
+                self.assertEqual(events, [event])
+        self.assertEqual(cmd, ["events.sh", "all", "2030-01-06T00:00:00+00:00", "2030-01-07T00:00:00+00:00",
+                               "--as=user@example.com"])
+        self.assertEqual(self.read("[]", "cal@group.calendar.google.com")[1][1], "cal@group.calendar.google.com")
+
+    def test_custom_calendar_command_printing_no_event_list_is_an_error_not_a_free_day(self):
+        for stdout in ["", "Please sign in", '{"error": "expired"}', '{"items": null}']:
+            with self.subTest(stdout=stdout), self.assertRaisesRegex(s.CommandError, "did not print a JSON list"):
+                self.read(stdout)
 
 
 class ActiveTaskReadTests(unittest.TestCase):

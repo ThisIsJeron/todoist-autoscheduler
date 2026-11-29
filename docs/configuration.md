@@ -18,6 +18,7 @@ Secrets do not go in this file. The Todoist token is read from the `TODOIST_API_
 | `timezone` | required | IANA timezone your day runs in, e.g. `Europe/Berlin` |
 | `todoist_calendar` | required | ID of the Google calendar that Todoist's integration writes to. See [installation.md](installation.md#2-turn-on-todoists-google-calendar-integration) |
 | `calendar_cli` | `"gog"` | Name or path of the [gogcli](https://github.com/openclaw/gogcli) Google Calendar CLI |
+| `calendar_events_command` | unset | A command to read calendar events with instead of gogcli. See [calendar.md](calendar.md#using-something-else) |
 | `cache_file` | `~/.cache/todoist-autoscheduler/classifications.json` | Where LLM classifications are cached. Only written when an LLM is configured |
 
 ## `[scheduling]`

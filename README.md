@@ -22,7 +22,7 @@ A Monday with hour-long meetings at 10:00 and 14:00, and work hours 9 to 5:
 
 ## Quickstart
 
-You need Python 3.11+, Todoist's Google Calendar integration, and the `gog` calendar CLI. If any of those is new to you, follow [docs/installation.md](docs/installation.md) instead.
+You need Python 3.11+, Todoist's Google Calendar integration, and the standalone [`gog`](docs/calendar.md) calendar CLI. If any of those is new to you, follow [docs/installation.md](docs/installation.md) instead.
 
 ```bash
 uv tool install git+https://github.com/ThisIsJeron/todoist-autoscheduler   # or: pipx install git+...
@@ -55,7 +55,7 @@ The full list is in [docs/scheduling-rules.md](docs/scheduling-rules.md).
 
 ## Docs
 
-[Installation](docs/installation.md) · [Usage](docs/usage.md) · [Configuration](docs/configuration.md) · [Scheduling rules](docs/scheduling-rules.md) · [Automation](docs/automation.md) · [Classifier (optional LLM)](docs/classifier.md) · [Troubleshooting](docs/troubleshooting.md)
+[Installation](docs/installation.md) · [Usage](docs/usage.md) · [Configuration](docs/configuration.md) · [Scheduling rules](docs/scheduling-rules.md) · [Automation](docs/automation.md) · [Calendar access](docs/calendar.md) · [Classifier (optional LLM)](docs/classifier.md) · [Troubleshooting](docs/troubleshooting.md)
 
 Not supported: task dependencies, calendars other than Google, moving a task to a different day.
 

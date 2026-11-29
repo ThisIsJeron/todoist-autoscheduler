@@ -36,7 +36,7 @@ It looks like `abc123...@group.calendar.google.com`.
 
 ## 3. Install and sign in to the calendar CLI
 
-todoist-autoscheduler reads your calendar through [gogcli](https://github.com/openclaw/gogcli), a Google command-line tool whose binary is called `gog`. Follow [its install guide](https://github.com/openclaw/gogcli/blob/main/docs/install.md); the short version:
+todoist-autoscheduler reads your calendar through [gogcli](https://github.com/openclaw/gogcli), a standalone Google command-line tool whose binary is called `gog`. It does not need OpenClaw, despite the repository's home. To use a different tool, see [calendar.md](calendar.md). Follow [its install guide](https://github.com/openclaw/gogcli/blob/main/docs/install.md); the short version:
 
 ```bash
 brew install openclaw/tap/gogcli

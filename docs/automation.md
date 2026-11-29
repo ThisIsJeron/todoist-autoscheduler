@@ -128,7 +128,7 @@ An agent can also do the classifying itself, with no LLM configured in todoist-a
 | Claude Code | copy the folder to `~/.claude/skills/` or a project's `.claude/skills/` |
 | NanoClaw | copy the folder to `container/skills/` in your NanoClaw checkout |
 
-These locations come from each harness's own documentation. The agent's environment needs the same three things as any other runner: the token, `gog`, and the config. For an agent that runs in a container, that means inside the container.
+These locations come from each harness's own documentation. The agent's environment needs the same three things as any other runner: the token, `gog`, and the config. For an agent that runs in a container, that means inside the container; see [calendar.md](calendar.md#agent-harnesses) for the options.
 
 ### Scheduling inside the agent
 
