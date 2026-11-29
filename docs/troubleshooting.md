@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with `todoist-scheduler --dry-run`. It prints one line per decision and writes nothing.
+Start with `todoist-autoscheduler --dry-run`. It prints one line per decision and writes nothing.
 
 ## Errors
 

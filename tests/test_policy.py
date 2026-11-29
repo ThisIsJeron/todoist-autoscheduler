@@ -11,7 +11,7 @@ from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from todoist_scheduler import autoschedule as s  # noqa: E402
+from todoist_autoscheduler import autoschedule as s  # noqa: E402
 
 TZ = ZoneInfo("America/Los_Angeles")
 # The module ships without an account, calendar or timezone; tests use made-up ones.
@@ -47,14 +47,14 @@ def calendar_event(event_id, summary, description, start_date, is_all_day, **kwa
 
 class PolicyTests(unittest.TestCase):
     def setUp(self):
-        self.old_llm_env = os.environ.get("TODOIST_SCHEDULER_LLM")
-        os.environ["TODOIST_SCHEDULER_LLM"] = "0"
+        self.old_llm_env = os.environ.get("TODOIST_AUTOSCHEDULER_LLM")
+        os.environ["TODOIST_AUTOSCHEDULER_LLM"] = "0"
 
     def tearDown(self):
         if self.old_llm_env is None:
-            os.environ.pop("TODOIST_SCHEDULER_LLM", None)
+            os.environ.pop("TODOIST_AUTOSCHEDULER_LLM", None)
         else:
-            os.environ["TODOIST_SCHEDULER_LLM"] = self.old_llm_env
+            os.environ["TODOIST_AUTOSCHEDULER_LLM"] = self.old_llm_env
 
     def test_explicit_duration_and_label_duration(self):
         self.assertEqual(s.explicit_duration_minutes("duration: 90m"), 90)
@@ -201,15 +201,15 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual([block.summary for block in s.collect_busy_blocks(events)], ["Accepted", "Plain"])
 
     def test_classification_label_overrides_llm(self):
-        old = os.environ.get("TODOIST_SCHEDULER_LLM")
-        os.environ["TODOIST_SCHEDULER_LLM"] = "0"
+        old = os.environ.get("TODOIST_AUTOSCHEDULER_LLM")
+        os.environ["TODOIST_AUTOSCHEDULER_LLM"] = "0"
         try:
             c = s.classify_task(task("Buy groceries", ["internet", "60m"]), {})
         finally:
             if old is None:
-                os.environ.pop("TODOIST_SCHEDULER_LLM", None)
+                os.environ.pop("TODOIST_AUTOSCHEDULER_LLM", None)
             else:
-                os.environ["TODOIST_SCHEDULER_LLM"] = old
+                os.environ["TODOIST_AUTOSCHEDULER_LLM"] = old
         self.assertTrue(c.internet_capable)
         self.assertFalse(c.needs_physical_presence)
         self.assertEqual(c.estimated_minutes, 60)
@@ -280,7 +280,7 @@ class PolicyTests(unittest.TestCase):
                 return subprocess.CompletedProcess(cmd, 0, stdout, "")
 
             with self.subTest(command=command, stdout=stdout), \
-                 patch.dict(os.environ, {"TODOIST_SCHEDULER_LLM": "1"}), \
+                 patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_LLM": "1"}), \
                  patch.object(s, "LLM_COMMAND", command), patch.object(s, "LLM_MODEL", "some/model"), \
                  patch.object(s, "run", side_effect=fake_run):
                 c = s.call_classifier(task("Shelf bracket install {model}"))
@@ -295,7 +295,7 @@ class PolicyTests(unittest.TestCase):
                 self.assertNotIn("stdin", seen)
 
     def test_no_classifier_command_means_no_model_call(self):
-        with patch.dict(os.environ, {"TODOIST_SCHEDULER_LLM": "1"}), patch.object(s, "LLM_COMMAND", []), \
+        with patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_LLM": "1"}), patch.object(s, "LLM_COMMAND", []), \
              patch.object(s, "run") as run:
             self.assertIsNone(s.call_classifier(task("Anything")))
             run.assert_not_called()
@@ -318,7 +318,7 @@ class PolicyTests(unittest.TestCase):
         cache = {s.task_cache_key(tasks[2]): {**verdict, "source": "llm"}}
         replies = [{"id": "1", **verdict}, {"id": 2, **verdict, "estimated_minutes": 90},
                    {"id": "unknown", **verdict}]
-        with patch.dict(os.environ, {"TODOIST_SCHEDULER_LLM": "1"}), self.batch_reply(replies), \
+        with patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_LLM": "1"}), self.batch_reply(replies), \
              patch.object(s, "call_classifier") as per_task:
             s.prewarm_classifications(tasks, cache)
             self.assertEqual([s.classify_task(t, cache).estimated_minutes for t in tasks], [45, 90, 45])
@@ -333,7 +333,7 @@ class PolicyTests(unittest.TestCase):
                 "confidence": 0.9, "reason": "ok"}
         for replies, cached in [({"not": "a list"}, []), ([good, {"id": "2", "internet_capable": "yes"}], ["1"])]:
             cache = {}
-            with self.subTest(replies=replies), patch.dict(os.environ, {"TODOIST_SCHEDULER_LLM": "1"}), \
+            with self.subTest(replies=replies), patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_LLM": "1"}), \
                  self.batch_reply(replies), patch.object(sys, "stderr", io.StringIO()):
                 s.prewarm_classifications(tasks, cache)
             self.assertEqual(sorted(entry["task_id"] for entry in cache.values()), cached)
@@ -344,7 +344,7 @@ class PolicyTests(unittest.TestCase):
         cache = {}
         t = task("Shelf bracket install")
         try:
-            with patch.dict(os.environ, {"TODOIST_SCHEDULER_LLM": "1"}):
+            with patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_LLM": "1"}):
                 c = s.classify_task(t, cache)
             unconfigured = s.classify_task(t, cache)
         finally:
@@ -951,7 +951,7 @@ class SchedulingSourceTests(unittest.TestCase):
     def schedule(self, tasks, update, events=None, now=None):
         with patch.object(s, "get_calendar_events", return_value=events or []), \
              patch.object(s, "update_task_due", side_effect=update), \
-             patch.dict(os.environ, {"TODOIST_SCHEDULER_LLM": "0"}):
+             patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_LLM": "0"}):
             self.placed, self.unplaced = s.schedule_day(self.target, tasks, False, {}, now=now)
         # (scheduled, eligible) keeps the count assertions below readable.
         return len(self.placed), len(self.placed) + len(self.unplaced)

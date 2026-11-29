@@ -4,16 +4,16 @@ There are two commands. Both run once and exit.
 
 | Command | What it does |
 |---|---|
-| `todoist-scheduler` | Gives date-only tasks a time; re-places its own placements that conflict or were missed; reconciles calendar events for completed tasks |
-| `todoist-overdue` | Moves overdue tasks to today, then runs `todoist-scheduler` |
+| `todoist-autoscheduler` | Gives date-only tasks a time; re-places its own placements that conflict or were missed; reconciles calendar events for completed tasks |
+| `todoist-overdue` | Moves overdue tasks to today, then runs `todoist-autoscheduler` |
 
 Both need `TODOIST_API_TOKEN` in the environment and a [config file](configuration.md).
 
-## todoist-scheduler
+## todoist-autoscheduler
 
 ```bash
-todoist-scheduler --dry-run     # show what would change; write nothing
-todoist-scheduler               # schedule today and the next few days
+todoist-autoscheduler --dry-run     # show what would change; write nothing
+todoist-autoscheduler               # schedule today and the next few days
 ```
 
 A run prints one line per decision:
@@ -31,7 +31,7 @@ Scheduling from 10:00
 
 | Flag | Meaning |
 |---|---|
-| `--config PATH` | Config file. Default: `$TODOIST_SCHEDULER_CONFIG`, else `~/.config/todoist-scheduler/config.toml` |
+| `--config PATH` | Config file. Default: `$TODOIST_AUTOSCHEDULER_CONFIG`, else `~/.config/todoist-autoscheduler/config.toml` |
 | `--dry-run` | Show changes without writing to Todoist, the calendar, or the classification cache |
 | `--lookahead-days N` | Days to schedule, starting today (overrides `scheduling.lookahead_days`) |
 | `--json` | Print a machine-readable report on stdout; progress goes to stderr |
@@ -41,7 +41,7 @@ Scheduling from 10:00
 | `--reconcile-lookahead-days N` | Override `completed_tasks.lookahead_days` |
 | `--reconcile-max-mutations N` | Override `completed_tasks.max_mutations_per_run` |
 
-`python3 -m todoist_scheduler` is the same as `todoist-scheduler`.
+`python3 -m todoist_autoscheduler` is the same as `todoist-autoscheduler`.
 
 ### Completed-task reconciliation
 
@@ -54,8 +54,8 @@ When you complete a task, Todoist's calendar event for it stays on your calendar
 `--reconcile-only` does just this step and is cheap enough to run every 30 minutes:
 
 ```bash
-todoist-scheduler --reconcile-only --completed-action all_day --dry-run
-todoist-scheduler --reconcile-only --completed-action all_day
+todoist-autoscheduler --reconcile-only --completed-action all_day --dry-run
+todoist-autoscheduler --reconcile-only --completed-action all_day
 ```
 
 The safety checks are described in [scheduling-rules.md](scheduling-rules.md#completed-task-events).
@@ -75,7 +75,7 @@ Flags: `--config PATH` and `--dry-run`, as above. Output is always one JSON obje
 
 ## JSON output
 
-### `todoist-scheduler --json`
+### `todoist-autoscheduler --json`
 
 ```json
 {
@@ -137,5 +137,5 @@ A fatal error prints `ERROR: ...` on stderr and, with `--json`, `{"ok": false, "
 | Variable | Meaning |
 |---|---|
 | `TODOIST_API_TOKEN` | Required. Your Todoist API token |
-| `TODOIST_SCHEDULER_CONFIG` | Config file path, used when `--config` is not given |
-| `TODOIST_SCHEDULER_LLM` | Set to `0` to skip the LLM for one run even if one is configured |
+| `TODOIST_AUTOSCHEDULER_CONFIG` | Config file path, used when `--config` is not given |
+| `TODOIST_AUTOSCHEDULER_LLM` | Set to `0` to skip the LLM for one run even if one is configured |

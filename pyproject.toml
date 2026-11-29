@@ -1,5 +1,5 @@
 [project]
-name = "todoist-scheduler"
+name = "todoist-autoscheduler"
 version = "0.1.0"
 description = "Calendar-aware auto-scheduler for Todoist: gives date-only tasks a time in your free Google Calendar slots"
 readme = "README.md"
@@ -15,15 +15,15 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ThisIsJeron/todoist-scheduler"
-Issues = "https://github.com/ThisIsJeron/todoist-scheduler/issues"
+Homepage = "https://github.com/ThisIsJeron/todoist-autoscheduler"
+Issues = "https://github.com/ThisIsJeron/todoist-autoscheduler/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
 [project.scripts]
-todoist-scheduler = "todoist_scheduler.autoschedule:main"
-todoist-overdue = "todoist_scheduler.overdue:main"
+todoist-autoscheduler = "todoist_autoscheduler.autoschedule:main"
+todoist-overdue = "todoist_autoscheduler.overdue:main"
 
 [build-system]
 requires = ["setuptools>=77"]

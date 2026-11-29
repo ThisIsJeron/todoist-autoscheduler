@@ -1,8 +1,8 @@
-# todoist-scheduler
+# todoist-autoscheduler
 
 Give your date-only Todoist tasks a time, in the gaps of your Google Calendar.
 
-You give tasks a due date. `todoist-scheduler` reads your calendar, picks a free slot for each task, and sets the time and duration in Todoist. Todoist's calendar sync then shows them on your calendar.
+You give tasks a due date. `todoist-autoscheduler` reads your calendar, picks a free slot for each task, and sets the time and duration in Todoist. Todoist's calendar sync then shows them on your calendar.
 
 A Monday with hour-long meetings at 10:00 and 14:00, and work hours 9 to 5:
 
@@ -25,17 +25,17 @@ A Monday with hour-long meetings at 10:00 and 14:00, and work hours 9 to 5:
 You need Python 3.11+, Todoist's Google Calendar integration, and the `gog` calendar CLI. If any of those is new to you, follow [docs/installation.md](docs/installation.md) instead.
 
 ```bash
-uv tool install git+https://github.com/ThisIsJeron/todoist-scheduler   # or: pipx install git+...
+uv tool install git+https://github.com/ThisIsJeron/todoist-autoscheduler   # or: pipx install git+...
 
 export TODOIST_API_TOKEN=your-token   # Todoist > Settings > Integrations > Developer
 
-mkdir -p ~/.config/todoist-scheduler
-curl -fsSL https://raw.githubusercontent.com/ThisIsJeron/todoist-scheduler/main/config/example.toml \
-  -o ~/.config/todoist-scheduler/config.toml
+mkdir -p ~/.config/todoist-autoscheduler
+curl -fsSL https://raw.githubusercontent.com/ThisIsJeron/todoist-autoscheduler/main/config/example.toml \
+  -o ~/.config/todoist-autoscheduler/config.toml
 # edit the three required values: account, timezone, todoist_calendar
 
-todoist-scheduler --dry-run   # preview, writes nothing
-todoist-scheduler             # apply
+todoist-autoscheduler --dry-run   # preview, writes nothing
+todoist-autoscheduler             # apply
 ```
 
 Then run it on a schedule with cron, systemd, launchd or an AI agent: [docs/automation.md](docs/automation.md).

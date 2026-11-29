@@ -14,9 +14,9 @@ command = ["llm", "-m", "{model}", "{prompt}"]
 model = "gpt-4o-mini"
 ```
 
-With no `command`, no model is ever called. `TODOIST_SCHEDULER_LLM=0` in the environment skips the model for one run.
+With no `command`, no model is ever called. `TODOIST_AUTOSCHEDULER_LLM=0` in the environment skips the model for one run.
 
-To check it works, run `todoist-scheduler --dry-run` and look at the brackets on each scheduled line: `llm` there means the model's verdict was used, `heuristic` means a rule decided, and `fallback` means the model call failed.
+To check it works, run `todoist-autoscheduler --dry-run` and look at the brackets on each scheduled line: `llm` there means the model's verdict was used, `heuristic` means a rule decided, and `fallback` means the model call failed.
 
 ## The command contract
 
@@ -103,7 +103,7 @@ command = ["/home/you/bin/classify.sh"]
 
 ### NanoClaw and other agents without a one-shot mode
 
-NanoClaw's command-line chat keeps a session between calls and needs its service running, so it is not a good fit as a classifier command. Have the agent classify by labelling instead: it adds labels such as `45m` and `offline` to tasks in Todoist, then runs `todoist-scheduler`. See [automation.md](automation.md#running-it-from-an-ai-agent).
+NanoClaw's command-line chat keeps a session between calls and needs its service running, so it is not a good fit as a classifier command. Have the agent classify by labelling instead: it adds labels such as `45m` and `offline` to tasks in Todoist, then runs `todoist-autoscheduler`. See [automation.md](automation.md#running-it-from-an-ai-agent).
 
 ## Caching
 

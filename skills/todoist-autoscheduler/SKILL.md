@@ -1,24 +1,24 @@
 ---
-name: todoist-scheduler
-description: Time-block the user's Todoist tasks into free Google Calendar slots with the todoist-scheduler CLI. Use when asked to plan or schedule the day or week, fit tasks around meetings, reschedule overdue tasks, or report which tasks did not fit.
+name: todoist-autoscheduler
+description: Time-block the user's Todoist tasks into free Google Calendar slots with the todoist-autoscheduler CLI. Use when asked to plan or schedule the day or week, fit tasks around meetings, reschedule overdue tasks, or report which tasks did not fit.
 ---
 
-# todoist-scheduler
+# todoist-autoscheduler
 
-`todoist-scheduler` gives date-only Todoist tasks a start time and duration in the user's free calendar time. It writes to the user's Todoist. It needs `TODOIST_API_TOKEN` in the environment, the `gog` calendar CLI, and a config file; if a command fails with an `ERROR:` line about one of those, tell the user what is missing rather than trying to work around it.
+`todoist-autoscheduler` gives date-only Todoist tasks a start time and duration in the user's free calendar time. It writes to the user's Todoist. It needs `TODOIST_API_TOKEN` in the environment, the `gog` calendar CLI, and a config file; if a command fails with an `ERROR:` line about one of those, tell the user what is missing rather than trying to work around it.
 
 ## Commands
 
 Preview, writing nothing:
 
 ```bash
-todoist-scheduler --dry-run --json
+todoist-autoscheduler --dry-run --json
 ```
 
 Schedule today and the next few days:
 
 ```bash
-todoist-scheduler --json
+todoist-autoscheduler --json
 ```
 
 Move overdue tasks to today, then schedule (use this for a morning plan):

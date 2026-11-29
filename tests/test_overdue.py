@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from todoist_scheduler import overdue
+from todoist_autoscheduler import overdue
 
 
 class OverdueTests(unittest.TestCase):
@@ -37,7 +37,7 @@ class OverdueTests(unittest.TestCase):
         result, calls = self.run_flow()
         self.assertEqual(result['updatedCount'], 1)
         self.assertEqual(calls[1], ('Old1', date(2026, 9, 16), None, False, self.tasks()[0]['due']))
-        self.assertIn('todoist_scheduler.autoschedule', calls[2])
+        self.assertIn('todoist_autoscheduler.autoschedule', calls[2])
         self.assertIn('--json', calls[2])
         self.assertEqual(result['scheduledCount'], 1)
         self.assertEqual(result['unscheduledCount'], 1)

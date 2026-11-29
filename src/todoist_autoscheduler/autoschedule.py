@@ -34,7 +34,7 @@ TODOIST_CAL = ""
 TODOIST_API_BASE = "https://api.todoist.com/api/v1"
 TZ = ZoneInfo("UTC")
 CALENDAR_CLI = "gog"  # https://github.com/openclaw/gogcli
-DEFAULT_CONFIG_PATH = "~/.config/todoist-scheduler/config.toml"
+DEFAULT_CONFIG_PATH = "~/.config/todoist-autoscheduler/config.toml"
 
 SLOT_MINUTES = 30
 EARLIEST_HOUR = 10
@@ -44,7 +44,7 @@ LUNCH_START = time(12, 0)
 LUNCH_END = time(13, 0)
 LOOKAHEAD_DAYS = 5
 DEFAULT_DURATION_MINUTES = 30
-CACHE_FILE = "~/.cache/todoist-scheduler/classifications.json"
+CACHE_FILE = "~/.cache/todoist-autoscheduler/classifications.json"
 # Start the day after a morning calendar event whose title contains this text (e.g. "gym").
 START_AFTER_EVENT = ""
 
@@ -212,8 +212,8 @@ def parse_hhmm(value: str) -> time:
 
 
 def config_path(path: str | os.PathLike[str] | None) -> Path:
-    """--config, else $TODOIST_SCHEDULER_CONFIG, else the per-user default."""
-    return Path(path or os.environ.get("TODOIST_SCHEDULER_CONFIG") or DEFAULT_CONFIG_PATH).expanduser()
+    """--config, else $TODOIST_AUTOSCHEDULER_CONFIG, else the per-user default."""
+    return Path(path or os.environ.get("TODOIST_AUTOSCHEDULER_CONFIG") or DEFAULT_CONFIG_PATH).expanduser()
 
 
 def load_config(path: str | os.PathLike[str] | None) -> None:
@@ -727,7 +727,7 @@ LLM_FAILURES = (KeyError, TypeError, ValueError, CommandError, OSError, subproce
 
 
 def llm_enabled() -> bool:
-    return bool(LLM_COMMAND) and LLM_ENABLED and os.environ.get("TODOIST_SCHEDULER_LLM", "1").lower() not in {"0", "false", "no"}
+    return bool(LLM_COMMAND) and LLM_ENABLED and os.environ.get("TODOIST_AUTOSCHEDULER_LLM", "1").lower() not in {"0", "false", "no"}
 
 
 def task_prompt_fields(task: TaskInfo) -> dict[str, Any]:
@@ -1408,7 +1408,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Auto-schedule date-only Todoist tasks")
     parser.add_argument(
         "--config", default=None,
-        help=f"TOML config path (default: $TODOIST_SCHEDULER_CONFIG, else {DEFAULT_CONFIG_PATH})",
+        help=f"TOML config path (default: $TODOIST_AUTOSCHEDULER_CONFIG, else {DEFAULT_CONFIG_PATH})",
     )
     parser.add_argument("--dry-run", action="store_true", help="show changes without updating Todoist")
     parser.add_argument("--lookahead-days", type=int, default=None, help="number of days to auto-schedule")

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from todoist_scheduler import autoschedule as s
+from todoist_autoscheduler import autoschedule as s
 
 REQUIRED = 'account = "user@example.com"\ntodoist_calendar = "cal@group.calendar.google.com"\ntimezone = "Europe/Berlin"\n'
 
@@ -33,24 +33,24 @@ class ConfigTests(unittest.TestCase):
 
     def test_no_config_makes_the_cli_exit_1_without_a_traceback(self):
         err = io.StringIO()
-        with patch.dict(os.environ, {"TODOIST_SCHEDULER_CONFIG": str(self.dir / "absent.toml")}), \
+        with patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_CONFIG": str(self.dir / "absent.toml")}), \
              patch("sys.stderr", err):
             self.assertEqual(s.main(["--dry-run"]), 1)
         self.assertRegex(err.getvalue(), r"^ERROR: No config file at .*absent\.toml")
 
     def test_config_path_precedence_is_flag_then_env_then_default(self):
-        with patch.dict(os.environ, {"TODOIST_SCHEDULER_CONFIG": "/from/env.toml"}):
+        with patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_CONFIG": "/from/env.toml"}):
             self.assertEqual(s.config_path("/from/flag.toml"), Path("/from/flag.toml"))
             self.assertEqual(s.config_path(None), Path("/from/env.toml"))
         with patch.dict(os.environ):
-            os.environ.pop("TODOIST_SCHEDULER_CONFIG", None)
+            os.environ.pop("TODOIST_AUTOSCHEDULER_CONFIG", None)
             self.assertEqual(s.config_path(None), Path(s.DEFAULT_CONFIG_PATH).expanduser())
 
     def test_minimal_config_sets_account_and_leaves_the_llm_off(self):
         s.load_config(self.write(REQUIRED))
         self.assertEqual((s.ACCOUNT, s.TODOIST_CAL, str(s.TZ)),
                          ("user@example.com", "cal@group.calendar.google.com", "Europe/Berlin"))
-        with patch.dict(os.environ, {"TODOIST_SCHEDULER_LLM": "1"}):
+        with patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_LLM": "1"}):
             self.assertFalse(s.llm_enabled())
 
     def test_personal_labels_keywords_and_tools_come_from_config(self):
@@ -69,7 +69,7 @@ command = ["model-cli", "{prompt}"]
         self.assertTrue(s.heuristic_classification(task("Fix bike chain")).needs_physical_presence)
         self.assertFalse(s.heuristic_classification(task("Read about bikepacking")).needs_physical_presence)
         self.assertEqual((s.CALENDAR_CLI, s.START_AFTER_EVENT), ("/opt/bin/gogcli", "gym"))
-        with patch.dict(os.environ, {"TODOIST_SCHEDULER_LLM": "1"}):
+        with patch.dict(os.environ, {"TODOIST_AUTOSCHEDULER_LLM": "1"}):
             self.assertTrue(s.llm_enabled())
 
     def test_example_config_loads(self):

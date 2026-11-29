@@ -3,8 +3,8 @@
 Configuration is one TOML file. It is looked up in this order:
 
 1. `--config PATH`
-2. the `TODOIST_SCHEDULER_CONFIG` environment variable
-3. `~/.config/todoist-scheduler/config.toml`
+2. the `TODOIST_AUTOSCHEDULER_CONFIG` environment variable
+3. `~/.config/todoist-autoscheduler/config.toml`
 
 Start from [`config/example.toml`](../config/example.toml). Only the three top-level keys marked required must be set; everything else has a default.
 
@@ -18,7 +18,7 @@ Secrets do not go in this file. The Todoist token is read from the `TODOIST_API_
 | `timezone` | required | IANA timezone your day runs in, e.g. `Europe/Berlin` |
 | `todoist_calendar` | required | ID of the Google calendar that Todoist's integration writes to. See [installation.md](installation.md#2-turn-on-todoists-google-calendar-integration) |
 | `calendar_cli` | `"gog"` | Name or path of the [gogcli](https://github.com/openclaw/gogcli) Google Calendar CLI |
-| `cache_file` | `~/.cache/todoist-scheduler/classifications.json` | Where LLM classifications are cached. Only written when an LLM is configured |
+| `cache_file` | `~/.cache/todoist-autoscheduler/classifications.json` | Where LLM classifications are cached. Only written when an LLM is configured |
 
 ## `[scheduling]`
 

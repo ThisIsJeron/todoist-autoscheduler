@@ -1,6 +1,6 @@
 # Installation
 
-Setup has four one-time parts: a Todoist token, Todoist's calendar integration, a Google Calendar command-line tool, and todoist-scheduler itself. Allow about 20 minutes; most of it is the Google sign-in in step 3.
+Setup has four one-time parts: a Todoist token, Todoist's calendar integration, a Google Calendar command-line tool, and todoist-autoscheduler itself. Allow about 20 minutes; most of it is the Google sign-in in step 3.
 
 Requirements: Python 3.11 or newer, a Todoist account on a plan that includes the calendar integration, and a Google account.
 
@@ -18,7 +18,7 @@ The token gives full access to your Todoist. Do not commit it or put it in the c
 
 ## 2. Turn on Todoist's Google Calendar integration
 
-todoist-scheduler does not write to your calendar to place tasks. It sets a time on the task in Todoist, and Todoist's own integration mirrors the task to Google Calendar.
+todoist-autoscheduler does not write to your calendar to place tasks. It sets a time on the task in Todoist, and Todoist's own integration mirrors the task to Google Calendar.
 
 In Todoist: **Settings > Calendars > Connect Google Calendar**, choose your account, and grant all the permissions it asks for. Then turn on **Sync tasks to calendar**. Todoist creates a Google calendar named **Todoist**.
 
@@ -36,7 +36,7 @@ It looks like `abc123...@group.calendar.google.com`.
 
 ## 3. Install and sign in to the calendar CLI
 
-todoist-scheduler reads your calendar through [gogcli](https://github.com/openclaw/gogcli), a Google command-line tool whose binary is called `gog`. Follow [its install guide](https://github.com/openclaw/gogcli/blob/main/docs/install.md); the short version:
+todoist-autoscheduler reads your calendar through [gogcli](https://github.com/openclaw/gogcli), a Google command-line tool whose binary is called `gog`. Follow [its install guide](https://github.com/openclaw/gogcli/blob/main/docs/install.md); the short version:
 
 ```bash
 brew install openclaw/tap/gogcli
@@ -72,61 +72,61 @@ If your binary has a different name or is not on `PATH`, set `calendar_cli` in t
 
 The scheduler only reads the calendar, unless you set `completed_tasks.action` to `all_day` or `delete`, in which case it also updates or deletes events on the Todoist calendar.
 
-## 4. Install todoist-scheduler
+## 4. Install todoist-autoscheduler
 
 Pick one.
 
 **uv** (recommended; installs the two commands in their own environment):
 
 ```bash
-uv tool install git+https://github.com/ThisIsJeron/todoist-scheduler
+uv tool install git+https://github.com/ThisIsJeron/todoist-autoscheduler
 ```
 
 **pipx:**
 
 ```bash
-pipx install git+https://github.com/ThisIsJeron/todoist-scheduler
+pipx install git+https://github.com/ThisIsJeron/todoist-autoscheduler
 ```
 
 **pip, into an environment you manage:**
 
 ```bash
-pip install git+https://github.com/ThisIsJeron/todoist-scheduler
+pip install git+https://github.com/ThisIsJeron/todoist-autoscheduler
 ```
 
 **From a clone** (for development, or to pin a commit):
 
 ```bash
-git clone https://github.com/ThisIsJeron/todoist-scheduler
+git clone https://github.com/ThisIsJeron/todoist-autoscheduler
 ```
 
 ```bash
-pip install -e ./todoist-scheduler
+pip install -e ./todoist-autoscheduler
 ```
 
 **Without installing.** The tool has no dependencies, so a clone and Python are enough:
 
 ```bash
-PYTHONPATH=todoist-scheduler/src python3 -m todoist_scheduler --dry-run
+PYTHONPATH=todoist-autoscheduler/src python3 -m todoist_autoscheduler --dry-run
 ```
 
 ```bash
-PYTHONPATH=todoist-scheduler/src python3 -m todoist_scheduler.overdue --dry-run
+PYTHONPATH=todoist-autoscheduler/src python3 -m todoist_autoscheduler.overdue --dry-run
 ```
 
-To upgrade: `uv tool upgrade todoist-scheduler`, `pipx upgrade todoist-scheduler`, or `git pull` in a clone.
+To upgrade: `uv tool upgrade todoist-autoscheduler`, `pipx upgrade todoist-autoscheduler`, or `git pull` in a clone.
 
 ## 5. Create your config
 
 ```bash
-mkdir -p ~/.config/todoist-scheduler
+mkdir -p ~/.config/todoist-autoscheduler
 ```
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ThisIsJeron/todoist-scheduler/main/config/example.toml -o ~/.config/todoist-scheduler/config.toml
+curl -fsSL https://raw.githubusercontent.com/ThisIsJeron/todoist-autoscheduler/main/config/example.toml -o ~/.config/todoist-autoscheduler/config.toml
 ```
 
-(From a clone: `cp config/example.toml ~/.config/todoist-scheduler/config.toml`.)
+(From a clone: `cp config/example.toml ~/.config/todoist-autoscheduler/config.toml`.)
 
 Edit the three required values:
 
@@ -141,13 +141,13 @@ Everything else has a default. Work hours, lunch and the scheduling window are t
 ## 6. First run
 
 ```bash
-todoist-scheduler --dry-run
+todoist-autoscheduler --dry-run
 ```
 
 This reads your tasks and calendar and prints what it would schedule, without writing anything. If the plan looks right:
 
 ```bash
-todoist-scheduler
+todoist-autoscheduler
 ```
 
 Open Todoist: the tasks now have times, durations and an `autoscheduled` label, and once Todoist has synced they appear on the Todoist calendar in Google Calendar.

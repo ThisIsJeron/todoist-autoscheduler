@@ -1,4 +1,4 @@
-# todoist-scheduler config. Copy to ~/.config/todoist-scheduler/config.toml and edit.
+# todoist-autoscheduler config. Copy to ~/.config/todoist-autoscheduler/config.toml and edit.
 # Only the first three keys are required. Full reference: docs/configuration.md
 
 # Google account whose calendars are read (as authenticated in the calendar CLI).
@@ -12,7 +12,7 @@ todoist_calendar = "REPLACE_ME@group.calendar.google.com"
 # Name or path of the Google Calendar CLI (https://github.com/openclaw/gogcli).
 # calendar_cli = "gog"
 # Where task classifications from the optional LLM step are cached.
-# cache_file = "~/.cache/todoist-scheduler/classifications.json"
+# cache_file = "~/.cache/todoist-autoscheduler/classifications.json"
 
 [scheduling]
 slot_minutes = 30

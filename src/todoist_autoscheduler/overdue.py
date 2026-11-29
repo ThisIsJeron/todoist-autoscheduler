@@ -53,7 +53,7 @@ def roll_overdue(*, today, config, dry_run=False, run=run_command,
     if not dry_run:
         for task in selected:
             update_task_due(str(task['id']), today, None, False, task['due'])
-        result = run([sys.executable, '-m', 'todoist_scheduler.autoschedule',
+        result = run([sys.executable, '-m', 'todoist_autoscheduler.autoschedule',
                       '--config', str(config), '--json'])
         schedule = json.loads(result.stdout)
         counts = {key: schedule[key] for key in ('scheduledCount', 'unscheduledCount')}
@@ -65,7 +65,7 @@ def roll_overdue(*, today, config, dry_run=False, run=run_command,
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, default=None,
-                        help='TOML config path (same default as todoist-scheduler)')
+                        help='TOML config path (same default as todoist-autoscheduler)')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     try:
