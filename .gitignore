@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+*.sqlite
+.DS_Store
+.claude/
+# Personal configs stay out of the repo; only the example is tracked.
+config/*.toml
+!config/example.toml

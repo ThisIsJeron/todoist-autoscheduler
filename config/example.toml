@@ -1,0 +1,59 @@
+# todoist-scheduler config. Copy to ~/.config/todoist-scheduler/config.toml and edit.
+# Only the first three keys are required. Full reference: docs/configuration.md
+
+# Google account whose calendars are read (as authenticated in the calendar CLI).
+account = "you@example.com"
+# IANA timezone your day runs in.
+timezone = "America/New_York"
+# ID of the calendar Todoist's Google Calendar integration writes to.
+# Google Calendar > Settings > the "Todoist" calendar > Integrate calendar > Calendar ID.
+todoist_calendar = "REPLACE_ME@group.calendar.google.com"
+
+# Name or path of the Google Calendar CLI (https://github.com/openclaw/gogcli).
+# calendar_cli = "gog"
+# Where task classifications from the optional LLM step are cached.
+# cache_file = "~/.cache/todoist-scheduler/classifications.json"
+
+[scheduling]
+slot_minutes = 30
+earliest_hour = 10
+latest_hour = 20
+# Offline/physical tasks can use a wider evening window when the calendar is free.
+offline_latest_hour = 22
+lunch_start = "12:00"
+lunch_end = "13:00"
+lookahead_days = 5
+default_duration_minutes = 30
+# Start the day after a morning calendar event whose title contains this text.
+# start_after_event = "gym"
+
+[work]
+start = "09:00"
+end = "17:00"
+weekdays = [1, 2, 3, 4, 5]  # ISO weekdays, Monday = 1
+# If a task cannot be completed over the internet or requires physical presence,
+# keep it out of weekday work hours.
+avoid_for_offline_tasks = true
+
+# Extra labels and title words, added to the built-in ones.
+# [labels]
+# online = ["desk"]
+# offline = ["garden"]
+# [keywords]
+# offline = ["bike", "lawn mower"]
+
+# Optional: let a model estimate duration and online/offline for tasks with no hints.
+# Any command that takes a prompt and prints the model's JSON reply works; see docs/classifier.md.
+# [llm]
+# command = ["llm", "-m", "{model}", "{prompt}"]
+# model = "gpt-4o-mini"
+# timeout_seconds = 20
+
+[completed_tasks]
+# all_day: preserve completed tasks as non-blocking all-day history
+# delete: remove completed-task events from Google Calendar
+# keep: leave completed-task events unchanged
+action = "keep"
+lookback_days = 30
+lookahead_days = 30
+max_mutations_per_run = 25
